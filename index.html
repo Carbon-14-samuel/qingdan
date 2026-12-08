@@ -1639,8 +1639,16 @@ function deletePreset(index) {
 
 const WEEK_NAMES = ['日','一','二','三','四','五','六'];
 
+// 本地日期字符串。不用 toISOString()：它是 UTC，UTC+8 早上 8 点前会退回前一天。
+function localDateStr(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return y + '-' + m + '-' + day;
+}
+
 let tasks = [];
-let currentDate = new Date().toISOString().split('T')[0];
+let currentDate = localDateStr(new Date());
 let currentJoy = '';
 
 // ── Init ──────────────────────────────────────────────
@@ -1744,7 +1752,7 @@ function renderWeekBar() {
   for (let i = 6; i >= 0; i--) {
     const d = new Date(today);
     d.setDate(d.getDate() - i);
-    const dateStr = d.toISOString().split('T')[0];
+    const dateStr = localDateStr(d);
     const dayNum = d.getDate();
     const monthNum = d.getMonth() + 1;
     const weekIdx = d.getDay();
